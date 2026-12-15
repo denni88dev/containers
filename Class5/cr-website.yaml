@@ -1,0 +1,9 @@
+# Custome Resource
+apiVersion: training.kaizen.io/v1
+kind: Website
+metadata:
+  name: kaizen-website
+  namespace: crd-demo
+spec:
+  image: kaizenacademy/demo-app:1.0.0
+  replicas: 2

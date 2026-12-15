@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob  # this cronjob will create a job below repeatetly 
+metadata:
+  name: hello
+spec:
+  schedule: "* * * * *". # every minute
+  jobTemplate:    # this job will be created. and it will create container below
+    spec:
+      template:
+        spec:
+          containers:  # containers/pods will be create by the job above
+          - name: hello
+            image: busybox:1.28
+            imagePullPolicy: IfNotPresent
+            command:
+            - /bin/sh
+            - -c
+            - date; echo Hello from the Kubernetes cluster
+          restartPolicy: OnFailure

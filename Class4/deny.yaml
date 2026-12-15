@@ -1,0 +1,8 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy          # netpol is per ns
+metadata:
+  name: test-network-policy
+spec:
+  podSelector: {}           # no pods selected by lables. So no communication beetwen pods
+  policyTypes:
+    - Ingress # inbound rules

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: nginx
+ labels:
+   app: nginx
+spec:
+ replicas: 1
+ selector:
+   matchLabels:
+     app: nginx
+ template:
+   metadata:
+     labels:
+       app: nginx
+   spec:
+     containers:
+     - name: nginx
+       image: nginx
+       env:
+         - name: app
+           valueFrom:
+             configMapKeyRef:
+               name: game-demo
+               key: app
+       volumeMounts:
+       - name: config
+         mountPath: "/etc/nginx/conf.d"
+         readOnly: true
+     volumes:
+     - name: config
+       configMap:
+         name: game-demo

@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: test-network-policy-allow
+spec:
+  podSelector:
+    matchLabels:       # only pods with label will be out of this policy(they can do incomming connection -> ingress)
+      team: qa             # pods with team:qa  will be able to accept incoming traffic from team:devops
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              team: devops  # pods with team:qa  will be able to accept incoming traffic from:  team:devops

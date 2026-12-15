@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: minimal-ingress
+spec:
+  ingressClassName: traefik #Spicifying wich IC to use use to be nginx ingress controller, but its retired and replaced by traefic inggress controller
+  rules:
+  - http:
+      paths:
+      - path: /root
+        pathType: Prefix
+        backend:
+          service:
+            name: app1-service
+            port:
+              number: 80
+
+      - path: /cars
+        pathType: Prefix
+        backend:
+          service:
+            name: app2-service
+            port:
+              number: 80              

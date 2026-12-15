@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: elastisearch
+  namespace: argocd
+spec:
+  project: default
+  source:                            # resource - its pretty much helm install
+    repoURL: https://helm.elastic.co # ghelmchart getting from : directly deploy  -> helm chart elasticsearch(google) -> git -> elasticsearch -> Installing (add repo, install)
+    chart: elasticsearch             # specifying wich chart. Repo have a lot charts( repo add, repo search)
+    targetRevision: 8.5.1             # which revision we would like to use
+    helm:                      # here overwriting our values ih helmchart file(image) in flask-app->values.yaml
+      values: |                # copy from gitrepo -> values.yaml and overwriting here
+        replicas: 2            
+        minimumMasterNodes: 1
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "1Gi"
+  destination:
+    server: https://kubernetes.default.svc # k get svc - on wich server we need to install this application
+    namespace: hello                       # deploying in to hello ns
+  # syncPolicy:     # will create ns, noted out bc already created
+  #   syncOptions:
+  #     - CreateNamespace=true  

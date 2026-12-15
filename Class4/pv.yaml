@@ -1,0 +1,15 @@
+# creating a disc/volume to be attached to deployment/pod 
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: task-pv-volume
+  labels:
+    type: local
+spec:
+  storageClassName: standard
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:      #--> path on the host(node) where the pod will be deployed
+    path: "/mnt/data"

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: task-pv-pod
+spec:
+  volumes:
+    - name: task-pv-storage       # can be any name
+      persistentVolumeClaim:      #  Someone who claiming volume/disk (pv.yaml) thats sits on cluster
+        claimName: task-pv-claim  # middleman/claimer (pvc.yaml)
+  containers:
+    - name: task-pv-container
+      image: nginx
+      ports:
+        - containerPort: 80
+          name: "http-server"
+      volumeMounts:                          # whatever data writes on pod under this path it goest straight to pv path and stays on node as pv/drive
+        - mountPath: "/usr/share/nginx/html" # this pod path mounting to pv.yaml path(path: "/mnt/data") that stays on node as drive/volume
+          name: task-pv-storage

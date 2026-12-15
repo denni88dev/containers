@@ -1,0 +1,12 @@
+#variables - like a terraform.tfvars
+deployment:
+  replicas: 3
+  image:              # grouping image:tag
+    repository: nginx
+    tag: latest
+  port: 80
+  name: nginx-deployment
+
+service:  
+  port: 80
+  name: nginx-service

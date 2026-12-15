@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: app1-service
+spec:
+  #type: LoadBalancer #- cloud LB. on gcp new lb created
+  type: NodePort #- for external access. Ussualy for testing. Not for production
+  #type: ClusterIP #- for internal communication beetween pods
+  
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080 # pods port.

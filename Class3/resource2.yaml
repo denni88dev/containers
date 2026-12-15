@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resource2
+  namespace: probes
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: startup-demo
+  template:
+    metadata:
+      labels:
+        app: startup-demo
+    spec:
+      priorityClassName: high-priority
+      terminationGracePeriodSeconds: 2
+      containers:
+      - name: app
+        image: kaizenacademy/demo-app:1.0.0
+        env:
+        - name: STARTUP_SECONDS
+          value: '0'
+        ports:
+        - containerPort: 8080
+        resources:        # -> reserving #of GB/Mi per pod to function properly(not necessary to max out). So other(new) pods will not take all memory - and crash those pods
+          requests:
+            cpu: 1
+            memory: 64Mi
+          limits:         # -> limiting up to #of GB/Mi per pod from node
+            cpu: 2     # if reaches cpu usage pod will restart
+            memory: 128Mi  #00MKilled  - out of memory. Pod will not restart

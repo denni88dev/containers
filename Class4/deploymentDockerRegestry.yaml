@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: wordpress
+ labels:
+   app: nginx
+spec:
+ replicas: 1
+ selector:
+   matchLabels:
+     app: nginx
+ template:
+   metadata:
+     labels:
+       app: nginx
+   spec:
+     imagePullSecrets:  # with out this line, deployent will Error: Status: ImagePullBackOff  error.  bc image made private. Thats how secure images
+     - name: my-secret # was created: k create secret docker-registry(type of Secret) my-secret [hubRegestryUrl] --docker-username [dhusername] --docker-password [dhpass]    - Ex: nexus.com, ... by default its hub.docker.com 
+     containers:
+     - name: nginx
+       image: denni88dev/mywordpress:1.0.0  # using my own image(maked private in settings) from DockerHub

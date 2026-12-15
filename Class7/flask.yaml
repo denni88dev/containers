@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask
+  namespace: argocd
+spec:
+  project: default
+  source:     # resource - its pretty much helm install
+    repoURL: https://github.com/denni88dev/may-group-2026-cd.git # url of our repository (HTTPS)
+    targetRevision: HEAD  # which revision we would like to use
+    path: flask-app  # path where our code lives (git-cd-flask-app) lives
+    helm:   # here overwriting our values ih helmchart file(image) in flask-app->values.yaml
+      values: |  
+        deployment:
+          image: denni88dev/flask-app
+  destination:
+    server: https://kubernetes.default.svc # k get svc - on wich server we need to install this application
+    namespace: hello                       # deploying in to hello ns
+  syncPolicy:     # will create ns
+    syncOptions:
+      - CreateNamespace=true  
